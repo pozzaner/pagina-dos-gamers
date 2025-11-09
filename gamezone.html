@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GameZone — Mundo Gamer</title>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+  <!-- Meta descricao -->
+  <meta name="description" content="GameZone — Notícias, reviews e comunidade gamer." />
+  <style>
+    /* =====================
+       VARIÁVEIS DE CORES
+       ===================== */
+    :root{
+      --bg:#08070b;
+      --card:#0f0f15;
+      --glass: rgba(255,255,255,0.03);
+      --neon-purple: #8a2be2;
+      --neon-blue: #00b7ff;
+      --neon-green: #00ff9c;
+      --muted: #b9c0d0;
+      --accent: linear-gradient(90deg,var(--neon-purple),var(--neon-blue));
+      --radius: 12px;
+    }
+
+    /* =====================
+       RESET SIMPLES
+       ===================== */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: 'Roboto', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(10,8,20,0.7), transparent),
+                  radial-gradient(1000px 500px at 90% 90%, rgba(8,12,20,0.6), transparent),
+                  var(--bg);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+      padding-bottom:80px; /* espaço para o rodapé fixo */
+    }
+
+    /* =====================
+       CABEÇALHO / NAV
+       ===================== */
+    header{
+      position:sticky;top:0;z-index:40;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      padding:12px 20px;
+    }
+    .nav{
+      max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:48px;height:48px;border-radius:10px;background:var(--card);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(138,43,226,0.12), 0 2px 6px rgba(0,183,255,0.06);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .logo svg{filter:drop-shadow(0 4px 10px rgba(138,43,226,0.18));}
+    .brand h1{font-family:'Orbitron', sans-serif;font-size:18px;letter-spacing:0.6px}
+
+    nav ul{display:flex;gap:16px;align-items:center;list-style:none}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px;transition:all .18s}
+    nav a:hover{color:white;background:rgba(255,255,255,0.02);transform:translateY(-2px)}
+
+    .cta{background:var(--accent);padding:8px 14px;border-radius:10px;font-weight:700;color:#03030a;box-shadow:0 6px 20px rgba(0,183,255,0.08);}
+
+    /* mobile menu */
+    .menu-toggle{display:none;background:transparent;border:0;color:var(--muted)}
+
+    /* =====================
+       BANNER PRINCIPAL
+       ===================== */
+    .hero{max-width:1200px;margin:28px auto;padding:28px;border-radius:var(--radius);background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.0));border:1px solid rgba(255,255,255,0.03);display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:center}
+    .hero-left h2{font-family:'Orbitron', sans-serif;font-size:36px;margin-bottom:8px}
+    .hero-left p{color:var(--muted);margin-bottom:16px}
+    .hero-actions{display:flex;gap:12px}
+    .btn{padding:12px 16px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:var(--muted);cursor:pointer}
+    .btn.primary{background:var(--neon-purple);color:white;box-shadow:0 8px 30px rgba(138,43,226,0.14)}
+
+    .hero-right{background:linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:12px}
+    .stats{display:flex;flex-direction:column;gap:10px}
+    .stat{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:8px;background:var(--glass)}
+
+    /* =====================
+       GRID DE CONTEÚDO
+       ===================== */
+    .container{max-width:1200px;margin:24px auto;padding:0 20px}
+    .grid{display:grid;grid-template-columns: 1fr 340px;gap:20px}
+
+    /* feed (notícias/cards) */
+    .feed{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .card{background:var(--card);border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:10px}
+    .card h3{font-size:16px;margin-bottom:6px}
+    .card p{color:var(--muted);font-size:14px}
+    .tags{display:flex;gap:8px;margin-top:10px}
+    .tag{font-size:12px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.02);color:var(--muted)}
+
+    /* barra lateral */
+    .sidebar{display:flex;flex-direction:column;gap:12px}
+    .panel{background:var(--card);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* rodapé */
+    footer{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(180deg, rgba(0,0,0,0.3), rgba(0,0,0,0.6));padding:14px 20px;border-top:1px solid rgba(255,255,255,0.02)}
+    .footer-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .socials{display:flex;gap:10px}
+    .socials a{padding:8px;border-radius:8px;background:rgba(255,255,255,0.02);text-decoration:none;color:var(--muted)}
+
+    /* efeitos neon discretos */
+    .neon-outline{box-shadow:0 6px 24px rgba(138,43,226,0.08), inset 0 1px 0 rgba(255,255,255,0.02)}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .feed{grid-template-columns:1fr}
+      nav ul{display:none}
+      .menu-toggle{display:block}
+    }
+
+    @media (max-width:520px){
+      .logo{width:42px;height:42px}
+      .hero-left h2{font-size:22px}
+      .card img{height:140px}
+    }
+
+    /* animações sutis */
+    .fade-up{transform:translateY(8px);opacity:0;animation:fadeUp .6s ease forwards}
+    @keyframes fadeUp{to{transform:none;opacity:1}}
+
+    /* utilitarios */
+    .flex{display:flex;align-items:center}
+    .space-between{justify-content:space-between}
+    .muted{color:var(--muted)}
+
+  </style>
+</head>
+<body>
+
+  <!-- HEADER / NAV -->
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo neon-outline" aria-hidden>
+          <!-- ícone simples gamepad -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="6" width="22" height="12" rx="3" fill="url(#g)" />
+            <path d="M8 11v2M10 10h-2M14 10h2M16 11v2" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#8a2be2"/><stop offset="1" stop-color="#00b7ff"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div>
+          <h1>GameZone</h1>
+          <div class="muted" style="font-size:12px">Mundo Gamer — Notícias & Reviews</div>
+        </div>
+      </div>
+
+      <nav>
+        <button class="menu-toggle" id="menuToggle" aria-expanded="false">☰</button>
+        <ul id="mainNav">
+          <li><a href="#home">Início</a></li>
+          <li><a href="#lancamentos">Lançamentos</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#comunidade">Comunidade</a></li>
+          <li><a href="#contato" class="cta">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / BANNER -->
+  <section class="hero container fade-up" id="home">
+    <div class="hero-left">
+      <h2>Bem-vindo ao <span style="background:var(--accent);-webkit-background-clip:text;background-clip:text;color:transparent;">GameZone</span></h2>
+      <p>Seu hub diário de notícias, lançamentos e reviews — feito por gamers para gamers. Fique por dentro dos últimos lançamentos e participe da comunidade.</p>
+      <div class="hero-actions">
+        <button class="btn primary" onclick="location.href='#lancamentos'">Ver lançamentos</button>
+        <button class="btn" onclick="openSubscribe()">Assinar newsletter</button>
+      </div>
+    </div>
+
+    <aside class="hero-right">
+      <div class="stats">
+        <div class="stat"><strong>Top jogo</strong><span class="muted">CyberRift 2099</span></div>
+        <div class="stat"><strong>Streams ativos</strong><span class="muted">12</span></div>
+        <div class="stat"><strong>Membros online</strong><span class="muted">3.421</span></div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="container">
+    <div class="grid">
+      <section>
+        <div class="flex space-between" style="margin-bottom:12px">
+          <h2 id="lancamentos">Lançamentos & Notícias</h2>
+          <div class="muted">Atualizado recentemente</div>
+        </div>
+
+        <div class="feed" id="feed">
+
+          <!-- CARD 1 -->
+          <article class="card">
+            <img src="https://i.ytimg.com/vi/502byxGF_NA/maxresdefault.jpg" alt="Imagem do jogo">
+            <h3>CyberRift 2099 — Análise inicial</h3>
+            <p class="muted">Um mundo futurista com combates intensos e narrativa imersiva. Testamos durante 10 horas.</p>
+            <div class="tags"><span class="tag">Review</span><span class="tag">PC</span></div>
+          </article>
+
+          <!-- CARD 2 -->
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=60" alt="Imagem do jogo">
+            <h3>Atualização: BattleFront — nova temporada</h3>
+            <p class="muted">Nova season com mapas, armas e balanceamento competitivo.</p>
+            <div class="tags"><span class="tag">Patch</span><span class="tag">Multiplayer</span></div>
+          </article>
+
+          <!-- CARD 3 -->
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=60" alt="Imagem do jogo">
+            <h3>Indie destaque: "Lua do Fogo"</h3>
+            <p class="muted">Surpreendente aventura com estética pixel e mecânicas únicas.</p>
+            <div class="tags"><span class="tag">Indie</span><span class="tag">Switch</span></div>
+          </article>
+
+          <!-- CARD 4 -->
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=60" alt="Imagem do jogo">
+            <h3>Guia rápido: configuração ideal para stream</h3>
+            <p class="muted">Dicas de hardware e OBS para começar a streamar com qualidade.</p>
+            <div class="tags"><span class="tag">Guias</span><span class="tag">Streaming</span></div>
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="panel">
+          <h3>Procurar</h3>
+          <input id="searchInput" type="search" placeholder="Pesquisar notícias ou jogos..." style="width:100%;padding:10px;margin-top:8px;border-radius:8px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);color:inherit">
+        </div>
+
+        <div class="panel">
+          <h3 id="reviews">Reviews Recentes</h3>
+          <ul style="list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:8px;padding-left:0">
+            <li class="muted">CyberRift 2099 — 9/10</li>
+            <li class="muted">BattleFront — 7.5/10</li>
+            <li class="muted">Lua do Fogo — 8.8/10</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3 id="comunidade">Comunidade</h3>
+          <p class="muted">Junte-se ao nosso Discord e participe de eventos semanais.</p>
+          <div style="margin-top:10px"><button class="btn" onclick="location.href='#'">Entrar no Discord</button></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="muted">© <strong>GameZone</strong> — Feito por gamers</div>
+      <div class="socials">
+        <a href="#" aria-label="Twitch">Twitch</a>
+        <a href="#" aria-label="YouTube">YouTube</a>
+        <a href="#" aria-label="Discord">Discord</a>
+        <a href="#" aria-label="Instagram">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL / FORMULÁRIO SIMPLES (ex: contato / newsletter) -->
+  <div id="modal" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:60">
+    <div style="width:420px;max-width:92%;background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)">
+      <h3>Assine a newsletter</h3>
+      <p class="muted">Receba destaques semanais direto no seu e-mail.</p>
+      <input id="email" type="email" placeholder="seuemail@exemplo.com" style="width:100%;padding:10px;margin:10px 0;border-radius:8px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03)">
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn" onclick="closeModal()">Fechar</button>
+        <button class="btn primary" onclick="subscribe()">Assinar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------------------------
+    // Navegação mobile
+    // ---------------------------
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    menuToggle.addEventListener('click', ()=>{
+      const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!expanded));
+      if(mainNav.style.display === 'flex') mainNav.style.display = 'none';
+      else mainNav.style.display = 'flex';
+    });
+
+    // ---------------------------
+    // Pesquisa simples (filtra títulos)
+    // ---------------------------
+    const searchInput = document.getElementById('searchInput');
+    const feed = document.getElementById('feed');
+    searchInput.addEventListener('input', ()=>{
+      const q = searchInput.value.trim().toLowerCase();
+      const cards = feed.querySelectorAll('.card');
+      cards.forEach(card =>{
+        const title = card.querySelector('h3').innerText.toLowerCase();
+        if(title.includes(q) || q === '') card.style.display = '';
+        else card.style.display = 'none';
+      })
+    });
+
+    // ---------------------------
+    // Modal newsletter
+    // ---------------------------
+    function openSubscribe(){
+      document.getElementById('modal').style.display = 'flex';
+      document.getElementById('email').focus();
+    }
+    function closeModal(){
+      document.getElementById('modal').style.display = 'none';
+    }
+    function subscribe(){
+      const email = document.getElementById('email').value.trim();
+      if(!email || !email.includes('@')){
+        alert('Coloque um e-mail válido.');
+        return;
+      }
+      // aqui você conectaria ao backend — por enquanto simulamos sucesso
+      alert('Obrigado! E-mail cadastrado: ' + email);
+      closeModal();
+    }
+
+    // ---------------------------
+    // Pequena melhoria de UX: detectar clicks fora do modal para fechar
+    // ---------------------------
+    document.getElementById('modal').addEventListener('click', (e)=>{
+      if(e.target.id === 'modal') closeModal();
+    });
+
+    // ==========================
+    // Observações para o desenvolvedor (comentários úteis):
+    // - Para transformar este template em um site real, adicione um backend para
+    //   salvar assinantes, comentários e publicar notícias dinamicamente.
+    // - Substitua imagens de exemplo por imagens otimizadas (webp) e com srcset.
+    // - Integre serviços (Discord OAuth/Twitch embeds/YouTube API) quando necessário.
+    // - Para performance: minifique CSS/JS, habilite cache e use CDN para assets.
+    // ==========================
+
+  </script>
+</body>
+</html>
